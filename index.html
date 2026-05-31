@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>犬の皮膚疾患を科学する | 研究紹介</title>
+  <meta name="description" content="犬のアトピー性皮膚炎や膿皮症を、かゆみ・炎症・皮膚バリア・細菌の視点から科学する研究紹介ページです。">
+  <style>
+    :root {
+      --ink: #15221f;
+      --muted: #60706b;
+      --paper: #fbfcfa;
+      --soft: #eef5f1;
+      --line: #d8e3dd;
+      --deep: #0e4237;
+      --accent: #1c7b66;
+      --warm: #a75631;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "YuGothic", "Noto Sans JP", sans-serif;
+      line-height: 1.78;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+    .hero {
+      position: relative;
+      min-height: 78svh;
+      display: grid;
+      align-items: end;
+      padding: 9vw 6vw 7vw;
+      color: var(--white);
+      overflow: hidden;
+      background: var(--deep);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(102deg, rgba(7, 35, 29, .92) 0%, rgba(7, 35, 29, .76) 40%, rgba(7, 35, 29, .18) 74%),
+        url("dog-skin-disease-research-hero.png") center / cover no-repeat;
+      transform: scale(1.02);
+      animation: settle 1100ms ease-out both;
+    }
+    .hero-inner { position: relative; max-width: 920px; animation: rise 900ms ease-out 120ms both; }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: #cce9e1;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      max-width: 840px;
+      font-size: clamp(44px, 7vw, 92px);
+      line-height: 1.03;
+      letter-spacing: 0;
+    }
+    .lead {
+      margin: 24px 0 0;
+      max-width: 720px;
+      color: #edf6f2;
+      font-size: clamp(17px, 2vw, 22px);
+    }
+    .hero-note { margin-top: 28px; font-size: 13px; color: #cce9e1; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes settle { from { transform: scale(1.07); filter: saturate(.9); } to { transform: scale(1.02); filter: saturate(1); } }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 14px 6vw;
+      background: rgba(251, 252, 250, .94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav a { white-space: nowrap; color: var(--deep); font-size: 14px; font-weight: 800; }
+
+    main { padding: 0 6vw 78px; }
+    section { max-width: 1160px; margin: 0 auto; padding: 72px 0; border-bottom: 1px solid var(--line); }
+    section:last-child { border-bottom: 0; }
+    h2 { margin: 0 0 24px; font-size: clamp(30px, 4vw, 52px); line-height: 1.15; letter-spacing: 0; }
+    h3 { margin: 0 0 10px; font-size: 23px; line-height: 1.35; letter-spacing: 0; }
+    p { margin: 0 0 16px; }
+    .section-lead { max-width: 820px; color: var(--muted); font-size: 18px; }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(280px, .92fr);
+      gap: clamp(28px, 6vw, 72px);
+      align-items: start;
+    }
+    .callout {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      padding: 28px;
+    }
+    .callout p { color: var(--muted); }
+
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); margin-top: 34px; }
+    .step { background: var(--paper); padding: 24px; min-height: 190px; transition: transform .22s ease, background .22s ease; }
+    .step:hover { transform: translateY(-4px); background: var(--white); }
+    .step-number { display: block; margin-bottom: 14px; color: var(--accent); font-weight: 900; }
+
+    .theme-list { display: grid; gap: 24px; margin-top: 30px; }
+    .theme {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 30px;
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+    }
+    .theme:first-child { border-top: 0; }
+    .label {
+      display: inline-flex;
+      width: fit-content;
+      min-height: 30px;
+      align-items: center;
+      padding: 4px 11px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--deep);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .papers { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 26px; }
+    .papers th, .papers td { text-align: left; vertical-align: top; padding: 14px 12px; border-top: 1px solid var(--line); }
+    .papers th { background: var(--soft); color: var(--deep); }
+    .paper-title { font-weight: 800; color: var(--ink); }
+    .status { font-weight: 800; color: var(--accent); }
+    .status-note { color: var(--warm); font-weight: 800; }
+
+    .figure-showcase {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+      margin-top: 32px;
+    }
+    figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--white);
+      overflow: hidden;
+      transition: transform .22s ease, border-color .22s ease;
+    }
+    figure:hover { transform: translateY(-4px); border-color: #b7cbc3; }
+    figure img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #f4f7f5;
+    }
+    figcaption { padding: 16px 18px 18px; color: var(--muted); font-size: 14px; }
+    figcaption strong { display: block; color: var(--ink); margin-bottom: 5px; font-size: 15px; }
+
+    .closing {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+      gap: 44px;
+      align-items: center;
+      background: var(--deep);
+      color: var(--white);
+      padding: clamp(34px, 5vw, 56px);
+    }
+    .closing h2 { color: var(--white); }
+    .closing p { color: #d9eee7; }
+    .closing a { color: #d9fff4; }
+    .mini-list { margin: 0; padding-left: 20px; color: #d9eee7; }
+    .mini-list li { margin: 8px 0; }
+    .note { color: var(--muted); font-size: 14px; }
+
+    @media (max-width: 900px) {
+      .split, .theme, .closing, .figure-showcase { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .papers { display: block; overflow-x: auto; white-space: nowrap; }
+    }
+    @media (max-width: 600px) {
+      .hero { min-height: 72svh; padding: 22vw 20px 12vw; }
+      .nav { padding-inline: 20px; }
+      main { padding-inline: 20px; }
+      section { padding: 48px 0; }
+      .steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Veterinary Pharmacology and Dermatology Research</p>
+      <h1>犬の皮膚疾患を科学する</h1>
+      <p class="lead">かゆい、赤い、治りにくい。犬の皮膚で起きている小さな変化を、免疫・神経・皮膚バリア・細菌の視点から読み解きます。</p>
+      <p class="hero-note">Hero image generated with AI for this research page.</p>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="ページ内ナビゲーション">
+    <a href="#about">研究の背景</a>
+    <a href="#approach">研究の進め方</a>
+    <a href="#themes">研究テーマ</a>
+    <a href="#figures">代表Figure</a>
+    <a href="#papers">主な論文</a>
+    <a href="#future">これから</a>
+  </nav>
+
+  <main>
+    <section id="about">
+      <div class="split">
+        <div>
+          <h2>皮膚は、からだの外側にある免疫臓器です。</h2>
+          <p class="section-lead">犬のアトピー性皮膚炎や膿皮症では、皮膚の表面だけでなく、免疫細胞、神経、皮膚をつくる細胞、そして細菌が関わり合っています。</p>
+          <p>かゆみによって犬が皮膚を掻くと、皮膚のバリアが傷つき、炎症が広がり、さらにかゆくなることがあります。この「かゆみと炎症の悪循環」は、犬の生活の質だけでなく、飼い主の負担にもつながります。</p>
+          <p>私たちは、犬の皮膚疾患を単なる皮膚表面のトラブルとしてではなく、皮膚・免疫・神経・微生物が関わる全身的な反応として捉え、より安全で続けやすい治療やケアの開発を目指しています。</p>
+        </div>
+        <aside class="callout">
+          <h3>研究のキーワード</h3>
+          <p>アトピー性皮膚炎、膿皮症、かゆみ、皮膚バリア、ブドウ球菌、JAK阻害薬、次亜塩素酸、オゾン水、低温大気圧プラズマ、天然物、ベントナイト。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="approach">
+      <h2>見えない反応を、測れる形にする。</h2>
+      <p class="section-lead">皮膚疾患の研究では、見た目の変化だけでなく、かゆみ、炎症物質、皮膚バリア、細菌の動きを組み合わせて評価します。</p>
+      <div class="steps">
+        <div class="step"><span class="step-number">01</span><h3>かゆみを測る</h3><p>掻く行動や神経細胞の反応を調べ、何がかゆみを強め、何が抑えるのかを解析します。</p></div>
+        <div class="step"><span class="step-number">02</span><h3>炎症を測る</h3><p>IL-4、IL-13、IL-31、TNFαなどの炎症に関わる分子を調べ、治療候補の作用を見ます。</p></div>
+        <div class="step"><span class="step-number">03</span><h3>皮膚バリアを見る</h3><p>皮膚の厚さや水分蒸散量を評価し、皮膚の守る力が回復しているかを確認します。</p></div>
+        <div class="step"><span class="step-number">04</span><h3>細菌を制御する</h3><p>犬の膿皮症に関わるブドウ球菌を対象に、抗菌薬に頼りすぎない方法を探ります。</p></div>
+      </div>
+    </section>
+
+    <section id="themes">
+      <h2>研究テーマ</h2>
+      <div class="theme-list">
+        <article class="theme">
+          <div><span class="label">かゆみの科学</span></div>
+          <div>
+            <h3>オクラシチニブとJAK阻害薬の作用を神経から考える</h3>
+            <p>犬のアトピー性皮膚炎では、かゆみを抑える薬としてオクラシチニブが使われています。私たちは、JAK阻害薬が免疫だけでなく、かゆみを感じる末梢神経の反応にも関わる可能性を調べてきました。治療中の効果だけでなく、休薬時にかゆみが戻る仕組みも重要な研究対象です。</p>
+          </div>
+        </article>
+        <article class="theme">
+          <div><span class="label">外用治療</span></div>
+          <div>
+            <h3>次亜塩素酸、オゾン水、天然物による皮膚ケア</h3>
+            <p>次亜塩素酸やオゾン水は、皮膚表面の細菌や炎症反応に作用する可能性があります。また、Mongolian berry由来成分のような天然物は、酸化ストレス、炎症、かゆみを同時に抑える候補として研究しています。</p>
+          </div>
+        </article>
+        <article class="theme">
+          <div><span class="label">非薬物療法</span></div>
+          <div>
+            <h3>低温大気圧プラズマで、皮膚バリアと炎症を整える</h3>
+            <p>低温大気圧プラズマは、熱で組織を傷つける治療ではなく、反応性分子を利用して皮膚や細胞に働きかける技術です。アトピー性皮膚炎モデルでは、炎症や皮膚バリアの破綻を抑え、ステロイド量を減らす補助療法としての可能性が示されています。</p>
+          </div>
+        </article>
+        <article class="theme">
+          <div><span class="label">膿皮症</span></div>
+          <div>
+            <h3>ブドウ球菌を「吸着する」ベントナイト</h3>
+            <p>犬の膿皮症では、Staphylococcus pseudintermediusなどのブドウ球菌が重要です。ベントナイトは細菌を直接殺すのではなく、細菌を吸着して炎症を起こしにくくする素材として研究されています。抗菌薬耐性が問題となるなか、補助的な予防・ケア素材として期待されます。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="figures">
+      <h2>オープンアクセス論文の代表Figure</h2>
+      <p class="section-lead">公開条件を確認しやすいオープンアクセス論文から、研究内容を直感的に伝えやすい代表図を入れています。各図には出典リンクを付けています。</p>
+      <div class="figure-showcase">
+        <figure>
+          <img src="https://media.springernature.com/lw685/springer-static/image/art%3A10.1186%2Fs40360-018-0232-3/MediaObjects/40360_2018_232_Fig1_HTML.png" alt="次亜塩素酸とトファシチニブ外用による皮膚症状とかゆみの抑制を示す図">
+          <figcaption><strong>次亜塩素酸とJAK阻害薬の比較</strong>HOClと外用トファシチニブが、皮膚病変、掻破行動、皮膚肥厚を抑えることを示した図。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6029395/">PubMed Central</a></figcaption>
+        </figure>
+        <figure>
+          <img src="https://ars.els-cdn.com/content/image/1-s2.0-S1567576926006582-gr1_lrg.jpg" alt="低温大気圧プラズマの皮膚疾患モデルへの作用を示す代表図">
+          <figcaption><strong>低温大気圧プラズマ</strong>N2-CAPが皮膚炎症やバリア機能に及ぼす影響を示す代表図。<a href="https://www.sciencedirect.com/science/article/pii/S1567576926006582">ScienceDirect</a></figcaption>
+        </figure>
+        <figure>
+          <img src="https://ars.els-cdn.com/content/image/1-s2.0-S1347861326000125-gr1_lrg.jpg" alt="Mongolian Lycium ruthenicum extractの免疫調節作用を示す代表図">
+          <figcaption><strong>Mongolian Lycium ruthenicum</strong>老化に伴う免疫変化とアレルギー反応への作用を示す代表図。<a href="https://www.sciencedirect.com/science/article/pii/S1347861326000125">ScienceDirect</a></figcaption>
+        </figure>
+        <figure>
+          <img src="https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0341148.g001" alt="ベントナイトがブドウ球菌を吸着することを示す図">
+          <figcaption><strong>ベントナイトによるブドウ球菌吸着</strong>ベントナイトがS. pseudintermediusを吸着し、膿皮症予防につながる可能性を示した図。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12829778/">PubMed Central</a></figcaption>
+        </figure>
+      </div>
+      <p class="note">注：出版社側の画像配信制限により、環境によって図が表示されない場合があります。その場合も出典リンクから元論文のFigureを確認できます。</p>
+    </section>
+
+    <section id="papers">
+      <h2>主な論文</h2>
+      <p class="section-lead">一般向けページでは研究の流れが伝わるよう、治療・ケアにつながる論文を中心に掲載します。PubMedで確認できるものは、すぐに開けるリンクを付けています。</p>
+      <table class="papers">
+        <thead>
+          <tr><th>テーマ</th><th>論文</th><th>リンク</th><th>位置づけ</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>JAK阻害薬・かゆみ</td>
+            <td><span class="paper-title">Fukuyama et al. Janus kinase inhibitors display broad anti-itch properties: A possible link through the TRPV1 receptor.</span><br>J Allergy Clin Immunol. 2017;140(1):306-309.e3.</td>
+            <td><a href="https://pubmed.ncbi.nlm.nih.gov/28131799/">PubMed</a><br><a href="https://doi.org/10.1016/j.jaci.2016.12.960">DOI</a></td>
+            <td><span class="status">JACI論文</span><br>オクラシチニブを含むJAK阻害薬の抗掻痒作用を、TRPV1との関係から考える基礎研究。</td>
+          </tr>
+          <tr>
+            <td>オクラシチニブ</td>
+            <td><span class="paper-title">Fukuyama et al. Topically Administered Janus-Kinase Inhibitors Tofacitinib and Oclacitinib Display Impressive Antipruritic and Anti-Inflammatory Responses in a Model of Allergic Dermatitis.</span><br>J Pharmacol Exp Ther. 2015;354(3):394-405.</td>
+            <td><a href="https://pubmed.ncbi.nlm.nih.gov/26159873/">PubMed</a><br><a href="https://doi.org/10.1124/jpet.115.223784">DOI</a></td>
+            <td>JAK阻害薬の経口・経皮投与を比較し、かゆみと炎症への作用を評価。</td>
+          </tr>
+          <tr>
+            <td>次亜塩素酸</td>
+            <td><span class="paper-title">Fukuyama et al. Hypochlorous acid is antipruritic and anti-inflammatory in a mouse model of atopic dermatitis.</span><br>Clin Exp Allergy. 2018;48(1):78-88.</td>
+            <td><a href="https://pubmed.ncbi.nlm.nih.gov/29028288/">PubMed</a><br><a href="https://doi.org/10.1111/cea.13045">DOI</a></td>
+            <td>次亜塩素酸の抗炎症・抗掻痒作用を、皮膚と神経の両面から解析。</td>
+          </tr>
+          <tr>
+            <td>次亜塩素酸 vs JAK阻害薬</td>
+            <td><span class="paper-title">Fukuyama et al. Comparison of topical tofacitinib and 0.1% hypochlorous acid in a murine atopic dermatitis model.</span><br>BMC Pharmacol Toxicol. 2018;19:37.</td>
+            <td><a href="https://pubmed.ncbi.nlm.nih.gov/29970189/">PubMed</a><br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6029395/">PMC</a></td>
+            <td>HOClとJAK阻害薬の外用効果を比較したオープンアクセス論文。</td>
+          </tr>
+          <tr>
+            <td>葉酸</td>
+            <td><span class="paper-title">Makino et al. Subacute oral administration of folic acid elicits anti-inflammatory response in a mouse model of allergic dermatitis.</span><br>J Nutr Biochem. 2019;67:14-19.</td>
+            <td><a href="https://doi.org/10.1016/j.jnutbio.2019.01.009">DOI</a><br><a href="https://pubmed.ncbi.nlm.nih.gov/?term=10.1016%2Fj.jnutbio.2019.01.009">PubMed検索</a></td>
+            <td><span class="status-note">PMID要確認</span><br>栄養素による皮膚炎症の調節を示す基礎研究。</td>
+          </tr>
+          <tr>
+            <td>低温大気圧プラズマ</td>
+            <td><span class="paper-title">Ohira et al. Synergistic effects of glucocorticoid and N2-gas cold atmospheric plasma in a mouse model of atopic dermatitis.</span><br>International Immunopharmacology. 2026;182:116812.</td>
+            <td><a href="https://doi.org/10.1016/j.intimp.2026.116812">DOI</a><br><a href="https://www.sciencedirect.com/science/article/pii/S1567576926006582">OA</a></td>
+            <td>プラズマとステロイド併用による、ステロイド節約療法の可能性。</td>
+          </tr>
+          <tr>
+            <td>オゾン水</td>
+            <td><span class="paper-title">Kaneki et al. Therapeutic potential of ozone water treatment in alleviating atopic dermatitis symptoms in mouse models.</span><br>Int Immunopharmacol. 2023;124(Pt A):110920.</td>
+            <td><a href="https://pubmed.ncbi.nlm.nih.gov/37716162/">PubMed</a><br><a href="https://doi.org/10.1016/j.intimp.2023.110920">DOI</a></td>
+            <td>ブドウ球菌への殺菌作用と皮膚炎症抑制作用を評価。</td>
+          </tr>
+          <tr>
+            <td>Mongolian berry</td>
+            <td><span class="paper-title">Saito et al. Topical Mongolian Lycium ruthenicum Extract Attenuates Oxidative Stress, Inflammation, and Itch Signaling in Atopic Dermatitis Models.</span></td>
+            <td><a href="https://pubmed.ncbi.nlm.nih.gov/?term=Topical%20Mongolian%20Lycium%20ruthenicum%20Extract%20Attenuates%20Oxidative%20Stress%20Inflammation%20and%20Itch%20Signaling">PubMed検索</a></td>
+            <td><span class="status-note">掲載状況確認中</span><br>抗酸化・抗炎症・抗掻痒を狙う天然物外用研究。</td>
+          </tr>
+          <tr>
+            <td>Mongolian Lycium ruthenicum</td>
+            <td><span class="paper-title">Kaneki et al. Modulation of age-associated immune dysfunction and allergic responses by Mongolian Lycium ruthenicum extract in murine models.</span><br>J Pharmacol Sci. 2026;160(4):232-243.</td>
+            <td><a href="https://pubmed.ncbi.nlm.nih.gov/41795961/">PubMed</a><br><a href="https://doi.org/10.1016/j.jphs.2026.02.004">DOI</a></td>
+            <td>老化に伴う免疫変化とアレルギー炎症を長期摂取で調節。</td>
+          </tr>
+          <tr>
+            <td>ベントナイト</td>
+            <td><span class="paper-title">Kaneki et al. Preventive effect of bentonite against pyoderma via direct binding capability of staphylococci.</span><br>PLOS ONE. 2026;21(1):e0341148.</td>
+            <td><a href="https://pubmed.ncbi.nlm.nih.gov/41576001/">PubMed</a><br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12829778/">PMC</a></td>
+            <td>ブドウ球菌を吸着することで、膿皮症の予防・補助ケアにつなげる研究。</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">注：一般向けページでは、未確定の掲載情報は「確認中」とし、治療効果は臨床応用が確立したものとして断定しない表現にしています。</p>
+    </section>
+
+    <section id="future">
+      <div class="closing">
+        <div>
+          <h2>犬の皮膚を、もっと楽にするために。</h2>
+          <p>私たちの目標は、かゆみを一時的に止めるだけでなく、皮膚の炎症、バリア機能、細菌環境を総合的に整えることです。基礎研究で得られた知見を、犬にとって負担の少ない治療や日常ケアへつなげていきます。</p>
+        </div>
+        <ul class="mini-list">
+          <li>薬剤の効果と限界を理解する</li>
+          <li>非薬物療法の安全性を確かめる</li>
+          <li>細菌と皮膚バリアを同時に考える</li>
+          <li>犬と飼い主が続けやすいケアへつなげる</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
